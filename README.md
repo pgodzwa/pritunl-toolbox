@@ -323,7 +323,7 @@ not "has prod access and has 10.8.0.5 on some server". A negated entry term mean
   never forward it to the storage redirect, verify the SHA-256, cap sizes, and read only the
   `.mmdb` member from the archive, so path traversal or links inside it have no effect.
 - **Pinned supply chain.** Lock files carry a sha256 hash for every transitive dependency.
-  CI installs with `--require-hashes`, runs `pip-audit` on every push and weekly, and runs with
+  CI installs with `--require-hashes`, runs `pip-audit` on every push to `main` (and on demand), and runs with
   a read-only token. Dependabot proposes updates after a 5-day cooldown.
 - Exports hold personal data (names, emails, IPs, locations). Store and share them accordingly.
 
