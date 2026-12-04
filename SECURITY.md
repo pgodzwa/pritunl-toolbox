@@ -26,7 +26,7 @@ VPN clients control as untrusted.
 | Export files readable by others | TUI exports go to `~/pritunl-toolbox-exports` (`0700`). Files are created with `O_EXCL` and mode `0600`. |
 | Leaking user IPs to third parties | GeoIP lookups are offline only, from local `.mmdb` files. No online geolocation APIs are used. |
 | API overload | Bounded worker pool. `travel --audit` is capped by `--max-users`. |
-| Supply chain | Hash-pinned lock files (`requirements*.txt`, installed with `--require-hashes`), `pip-audit` in CI plus a weekly scheduled run, Dependabot with a release cooldown. CI runs with a read-only token and `persist-credentials: false`. |
+| Supply chain | Hash-pinned lock files (`requirements*.txt`, installed with `--require-hashes`), `pip-audit` in CI (on every release, or run by hand), Dependabot alerts and updates with a release cooldown. CI runs with a read-only token and `persist-credentials: false`. |
 
 ## Operational advice
 
